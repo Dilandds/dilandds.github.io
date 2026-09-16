@@ -13,7 +13,7 @@ _styles: >
   .projects h2.category, .projects h3.category { color: var(--apple-text-sub); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid var(--apple-border); padding-top: 0.25rem; }
 nav: true
 nav_order: 3
-display_categories: [Work Experience, Research, Publications, Game Jams, Projects, Education, Certificates, Technical Skills, Interests]
+display_categories: [Projects, Research, Work Experience, Education, Certificates, Technical Skills, Interests]
 horizontal: false
 toc:
   sidebar: left
@@ -108,22 +108,69 @@ toc:
             {% endfor %}
           </div>
         </article>
-      <!-- Work Experience with AI Engineer and Game Dev sub-sections -->
+      <!-- Projects with Game AI, Computer Vision, Machine Learning, and CAD & Product Lifecycle sub-sections -->
+      {% elsif category == "Projects" %}
+        {% assign ai_unity_projects = site.portfolio | where: "category", "Projects - Game AI" | sort: "importance" %}
+        {% assign cv_projects = site.portfolio | where: "category", "Projects - Computer Vision" | sort: "importance" %}
+        {% assign ml_projects = site.portfolio | where: "category", "Projects - Machine Learning" | sort: "importance" %}
+        {% assign cad_projects = site.portfolio | where: "category", "Projects - CAD & Product Lifecycle" | sort: "importance" %}
+        {% if ai_unity_projects.size > 0 %}
+        <h3 id="game-ai" class="category">Game AI</h3>
+        <div class="row row-cols-2 row-cols-md-5">
+          {% for project in ai_unity_projects %}
+            {% include projects.liquid %}
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if cv_projects.size > 0 %}
+        <h3 id="computer-vision" class="category">Computer Vision</h3>
+        <div class="row row-cols-2 row-cols-md-5">
+          {% for project in cv_projects %}
+            {% include projects.liquid %}
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if ml_projects.size > 0 %}
+        <h3 id="machine-learning" class="category">Machine Learning</h3>
+        <div class="row row-cols-2 row-cols-md-5">
+          {% for project in ml_projects %}
+            {% include projects.liquid %}
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if cad_projects.size > 0 %}
+        <h3 id="cad-product-lifecycle" class="category">CAD &amp; Product Lifecycle</h3>
+        <div class="row row-cols-2 row-cols-md-5">
+          {% for project in cad_projects %}
+            {% include projects.liquid %}
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if sorted_projects.size > 0 %}
+        <div class="row row-cols-2 row-cols-md-5">
+          {% for project in sorted_projects %}
+            {% include projects.liquid %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      <!-- Work Experience with SyscoLABS and Outsource sub-sections -->
       {% elsif category == "Work Experience" %}
         {% assign ai_projects = site.portfolio | where: "category", "Work Experience - AI Engineer" | sort: "importance" %}
-        {% assign gamedev_projects = site.portfolio | where: "category", "Work Experience - Game Dev" | sort: "importance" %}
-        <h3 id="ai-engineer" class="category">AI Engineer</h3>
+        {% assign outsource_projects = site.portfolio | where: "category", "Work Experience - Outsource" | sort: "importance" %}
+        <h3 id="syscolabs" class="category">SyscoLABS</h3>
         <div class="row row-cols-2 row-cols-md-5">
           {% for project in ai_projects %}
             {% include projects.liquid %}
           {% endfor %}
         </div>
-        <h3 id="gameplay-engineer" class="category">Gameplay Engineer</h3>
+        {% if outsource_projects.size > 0 %}
+        <h3 id="outsource" class="category">Outsource</h3>
         <div class="row row-cols-2 row-cols-md-5">
-          {% for project in gamedev_projects %}
+          {% for project in outsource_projects %}
             {% include projects.liquid %}
           {% endfor %}
         </div>
+        {% endif %}
       {% else %}
         <!-- Generate cards for each portfolio (_portfolio folder) -->
         {% if page.horizontal %}
@@ -168,7 +215,7 @@ toc:
 <script>
   window.addEventListener("load", function () {
     var navbar = document.getElementById("navbar");
-    var target = document.getElementById("Work Experience");
+    var target = document.getElementById("Projects");
 
     function navHeight() {
       return navbar ? navbar.offsetHeight : 56;
@@ -179,7 +226,7 @@ toc:
       return target.getBoundingClientRect().top + window.pageYOffset - navHeight();
     }
 
-    // Initial scroll to Work Experience if no hash in URL
+    // Initial scroll to Projects if no hash in URL
     if (!window.location.hash) {
       setTimeout(function () {
         window.scrollTo({ top: getMinScroll(), behavior: "instant" });
@@ -187,7 +234,7 @@ toc:
       }, 150);
     }
 
-    // Prevent scrolling above Work Experience section
+    // Prevent scrolling above Projects section
     window.addEventListener("scroll", function () {
       if (window.pageYOffset < getMinScroll()) {
         window.scrollTo({ top: getMinScroll(), behavior: "instant" });

@@ -1,0 +1,151 @@
+<div class="mr-viz">
+  <style>
+    .mr-viz { --mr-s1: #2a78d6; --mr-s2: #eb6834; --mr-grid: rgba(0,0,0,0.08); --mr-axis: rgba(0,0,0,0.22); --mr-mark: rgba(0,0,0,0.28); margin: 0.5rem 0 0; font-family: var(--apple-font); }
+    html[data-theme="dark"] .mr-viz { --mr-s1: #3987e5; --mr-s2: #d95926; --mr-grid: rgba(255,255,255,0.08); --mr-axis: rgba(255,255,255,0.22); --mr-mark: rgba(255,255,255,0.30); }
+    .mr-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    @media (max-width: 768px) { .mr-panels { grid-template-columns: 1fr; } }
+    .mr-panel { position: relative; background: var(--apple-surface); border: 1px solid var(--apple-border); border-radius: var(--apple-radius); padding: 1rem 1rem 0.5rem; }
+    .mr-panel h4 { margin: 0 0 0.15rem; font-size: 0.95rem; font-weight: 600; color: var(--apple-text); }
+    .mr-panel p.mr-sub { margin: 0 0 0.5rem; font-size: 0.8rem; color: var(--apple-text-sub); }
+    .mr-legend { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--apple-text-sub); margin-bottom: 0.25rem; }
+    .mr-legend span::before { content: ""; display: inline-block; width: 14px; height: 2px; border-radius: 1px; margin-right: 6px; vertical-align: middle; background: var(--k); }
+    .mr-panel svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .mr-panel svg text { font-size: 11px; fill: var(--apple-text-sub); font-variant-numeric: tabular-nums; }
+    .mr-panel svg text.mr-strong { fill: var(--apple-text); font-weight: 600; }
+    .mr-tip { position: absolute; pointer-events: none; background: var(--apple-surface); color: var(--apple-text); border: 1px solid var(--apple-border-strong); box-shadow: var(--apple-shadow); border-radius: 10px; padding: 0.4rem 0.6rem; font-size: 0.78rem; line-height: 1.45; white-space: nowrap; opacity: 0; transition: opacity 0.12s; z-index: 2; }
+    .mr-tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--k); }
+    .mr-table { margin-top: 1rem; font-size: 0.85rem; }
+    .mr-table summary { cursor: pointer; color: var(--apple-accent); }
+    .mr-table table { margin-top: 0.5rem; width: 100%; font-variant-numeric: tabular-nums; }
+  </style>
+
+  <div class="mr-panels">
+    <div class="mr-panel" data-panel="win">
+      <h4>Round win rate against the rule-based AI</h4>
+      <p class="mr-sub">% of rounds PPO won · 50k-step rolling mean · dashed lines mark the demo models</p>
+      <svg viewBox="0 0 520 260" role="img" aria-label="PPO round win rate over training steps"></svg>
+      <div class="mr-tip"></div>
+    </div>
+    <div class="mr-panel" data-panel="hits">
+      <h4>Hits per round</h4>
+      <div class="mr-legend"><span style="--k: var(--mr-s1)">Hits landed by PPO</span><span style="--k: var(--mr-s2)">Hits taken by PPO</span></div>
+      <svg viewBox="0 0 520 246" role="img" aria-label="Hits landed and taken per round over training steps"></svg>
+      <div class="mr-tip"></div>
+    </div>
+  </div>
+
+  <details class="mr-table">
+    <summary>Show the numbers (averaged per 100k steps)</summary>
+    <table>
+      <thead><tr><th>Training steps</th><th>Round win rate</th><th>Hits landed</th><th>Hits taken</th><th>Avg round length</th></tr></thead>
+      <tbody>
+        <tr><td>0k – 100k</td><td>0.6%</td><td>2.12</td><td>6.43</td><td>13.3s</td></tr>
+        <tr><td>100k – 200k</td><td>1.6%</td><td>3.49</td><td>8.83</td><td>18.9s</td></tr>
+        <tr><td>200k – 300k</td><td>4.2%</td><td>4.43</td><td>8.85</td><td>20.3s</td></tr>
+        <tr><td>300k – 400k</td><td>7.8%</td><td>4.75</td><td>8.80</td><td>21.0s</td></tr>
+        <tr><td>400k – 500k</td><td>11.2%</td><td>5.17</td><td>8.59</td><td>22.2s</td></tr>
+        <tr><td>500k – 600k</td><td>12.5%</td><td>5.45</td><td>8.56</td><td>22.2s</td></tr>
+        <tr><td>600k – 700k</td><td>13.5%</td><td>5.55</td><td>8.70</td><td>23.3s</td></tr>
+        <tr><td>700k – 800k</td><td>13.2%</td><td>5.18</td><td>8.62</td><td>23.3s</td></tr>
+        <tr><td>800k – 900k</td><td>13.8%</td><td>5.05</td><td>8.50</td><td>24.1s</td></tr>
+        <tr><td>900k – 1000k</td><td>11.4%</td><td>5.06</td><td>8.66</td><td>22.8s</td></tr>
+      </tbody>
+    </table>
+  </details>
+
+  <script>
+    (function () {
+      var raw = [[10000,0.0,1.0,3.773],[20000,0.87,1.209,3.67],[30000,1.0,1.27,5.12],[40000,0.0,1.805,6.012],[50000,0.0,2.171,6.957],[60000,0.0,2.619,7.984],[70000,0.0,2.422,7.672],[80000,1.79,3.304,8.304],[90000,1.75,3.263,8.351],[100000,0.0,3.0,8.3],[110000,1.72,3.069,8.31],[120000,0.0,3.296,8.889],[130000,0.0,3.167,8.741],[140000,3.92,4.039,8.765],[150000,1.92,3.346,8.962],[160000,6.12,4.122,9.143],[170000,0.0,3.308,8.962],[180000,2.08,4.083,9.062],[190000,0.0,3.442,9.192],[200000,0.0,3.673,8.846],[210000,6.12,4.755,8.776],[220000,1.85,4.111,8.963],[230000,6.38,4.617,8.957],[240000,2.0,3.96,8.9],[250000,6.67,5.333,8.867],[260000,2.0,4.16,8.94],[270000,4.35,4.848,8.957],[280000,4.08,4.224,8.878],[290000,8.16,4.571,8.429],[300000,4.26,4.362,9.0],[310000,0.0,4.292,8.958],[320000,4.08,4.531,8.939],[330000,7.69,4.615,8.423],[340000,4.55,4.955,9.0],[350000,14.0,4.62,8.64],[360000,8.16,4.51,8.551],[370000,6.82,5.159,9.023],[380000,6.52,5.152,8.913],[390000,21.74,5.348,8.565],[400000,9.52,5.762,8.476],[410000,6.38,4.723,8.872],[420000,13.04,4.957,8.478],[430000,21.43,5.857,8.167],[440000,6.67,5.378,8.844],[450000,23.91,5.457,8.391],[460000,8.89,4.867,8.8],[470000,10.64,4.617,8.064],[480000,8.89,5.222,8.378],[490000,2.27,4.909,9.386],[500000,6.52,5.043,8.783],[510000,9.09,5.841,8.818],[520000,11.11,5.6,8.467],[530000,6.98,5.116,8.744],[540000,17.02,5.745,8.277],[550000,25.0,5.705,8.341],[560000,17.78,5.311,8.489],[570000,13.33,5.467,8.422],[580000,11.36,5.409,8.432],[590000,6.82,5.273,8.864],[600000,23.26,6.0,8.349],[610000,11.9,5.452,9.071],[620000,9.09,5.318,8.909],[630000,9.3,5.279,8.651],[640000,11.9,5.286,8.643],[650000,16.28,5.953,8.605],[660000,24.44,5.467,8.156],[670000,4.55,4.977,8.909],[680000,11.63,5.86,9.0],[690000,12.82,5.923,8.718],[700000,18.6,5.791,8.605],[710000,11.11,5.133,8.978],[720000,9.76,5.976,8.878],[730000,16.28,5.395,8.698],[740000,13.04,4.435,8.5],[750000,6.98,5.233,8.86],[760000,9.09,5.045,8.614],[770000,12.5,4.975,8.475],[780000,20.51,5.026,8.128],[790000,13.64,4.818,8.5],[800000,14.29,4.881,8.833],[810000,7.5,4.825,8.1],[820000,11.63,4.837,8.698],[830000,10.53,5.289,8.684],[840000,20.0,5.925,8.25],[850000,16.67,4.976,8.476],[860000,19.05,5.31,8.476],[870000,4.88,4.878,8.585],[880000,19.05,4.833,8.524],[890000,14.29,4.714,8.357],[900000,17.5,5.525,8.25],[910000,21.43,5.619,8.333],[920000,9.52,5.024,8.762],[930000,17.95,5.179,8.436],[940000,7.5,5.225,8.6],[950000,2.13,4.851,9.17],[960000,6.52,5.109,9.022],[970000,8.33,4.688,8.771],[980000,16.67,5.042,8.312],[990000,6.25,4.333,8.958],[1000000,6.38,5.106,8.809]];
+      var W = 5;
+      function roll(col) {
+        return raw.map(function (r, i) {
+          var from = Math.max(0, i - W + 1), sum = 0;
+          for (var j = from; j <= i; j++) sum += raw[j][col];
+          return sum / (i - from + 1);
+        });
+      }
+      var steps = raw.map(function (r) { return r[0]; });
+      var win = roll(1), landed = roll(2), taken = roll(3);
+      var NS = "http://www.w3.org/2000/svg";
+      function el(name, attrs, parent) {
+        var n = document.createElementNS(NS, name);
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(n);
+        return n;
+      }
+      function fmtK(s) { return s >= 1000000 ? "1M" : Math.round(s / 1000) + "k"; }
+
+      function draw(panelName, cfg) {
+        var panel = document.querySelector('.mr-viz [data-panel="' + panelName + '"]');
+        var svg = panel.querySelector("svg"), tip = panel.querySelector(".mr-tip");
+        var vb = svg.viewBox.baseVal, m = { l: 34, r: 64, t: 12, b: 26 };
+        var w = vb.width - m.l - m.r, h = vb.height - m.t - m.b;
+        var x = function (s) { return m.l + (s / 1000000) * w; };
+        var y = function (v) { return m.t + h - (v / cfg.max) * h; };
+
+        cfg.ticks.forEach(function (t) {
+          el("line", { x1: m.l, x2: m.l + w, y1: y(t), y2: y(t), stroke: "var(--mr-grid)", "stroke-width": 1 }, svg);
+          var lbl = el("text", { x: m.l - 8, y: y(t) + 4, "text-anchor": "end" }, svg); lbl.textContent = t + cfg.unit;
+        });
+        el("line", { x1: m.l, x2: m.l + w, y1: y(0), y2: y(0), stroke: "var(--mr-axis)", "stroke-width": 1 }, svg);
+        [0, 250000, 500000, 750000, 1000000].forEach(function (s) {
+          var t = el("text", { x: x(s), y: m.t + h + 18, "text-anchor": "middle" }, svg); t.textContent = fmtK(s);
+        });
+
+        (cfg.markers || []).forEach(function (mk) {
+          el("line", { x1: x(mk.step), x2: x(mk.step), y1: m.t, y2: m.t + h, stroke: "var(--mr-mark)", "stroke-width": 1, "stroke-dasharray": "3 3" }, svg);
+          var t = el("text", { x: x(mk.step) + 4, y: m.t + 10 }, svg); t.textContent = mk.label;
+        });
+
+        cfg.series.forEach(function (sr) {
+          var d = steps.map(function (s, i) { return (i ? "L" : "M") + x(s).toFixed(1) + " " + y(sr.values[i]).toFixed(1); }).join(" ");
+          el("path", { d: d, fill: "none", stroke: sr.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+          var last = sr.values[sr.values.length - 1];
+          el("circle", { cx: x(steps[steps.length - 1]), cy: y(last), r: 4, fill: sr.color, stroke: "var(--apple-surface)", "stroke-width": 2 }, svg);
+          var end = el("text", { x: x(steps[steps.length - 1]) + 9, y: y(last) + 4 + (sr.nudge || 0), "class": "mr-strong" }, svg);
+          end.textContent = sr.fmt(last);
+        });
+
+        var cross = el("line", { y1: m.t, y2: m.t + h, stroke: "var(--mr-axis)", "stroke-width": 1, opacity: 0 }, svg);
+        var dots = cfg.series.map(function (sr) { return el("circle", { r: 4, fill: sr.color, stroke: "var(--apple-surface)", "stroke-width": 2, opacity: 0 }, svg); });
+        var hit = el("rect", { x: m.l, y: m.t, width: w, height: h, fill: "transparent" }, svg);
+
+        function show(evt) {
+          var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+          var loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+          var s = Math.max(0, Math.min(1, (loc.x - m.l) / w)) * 1000000;
+          var i = 0, best = Infinity;
+          steps.forEach(function (st, k) { var dd = Math.abs(st - s); if (dd < best) { best = dd; i = k; } });
+          cross.setAttribute("x1", x(steps[i])); cross.setAttribute("x2", x(steps[i])); cross.setAttribute("opacity", 1);
+          var lines = ["<strong>" + fmtK(steps[i]) + " steps</strong>"];
+          cfg.series.forEach(function (sr, k) {
+            dots[k].setAttribute("cx", x(steps[i])); dots[k].setAttribute("cy", y(sr.values[i])); dots[k].setAttribute("opacity", 1);
+            lines.push('<i style="--k:' + sr.color + '"></i>' + sr.name + ": " + sr.fmt(sr.values[i]));
+          });
+          tip.innerHTML = lines.join("<br>");
+          var box = panel.getBoundingClientRect(), px = evt.clientX - box.left, py = evt.clientY - box.top;
+          tip.style.left = Math.min(px + 14, box.width - tip.offsetWidth - 8) + "px";
+          tip.style.top = Math.max(8, py - tip.offsetHeight - 10) + "px";
+          tip.style.opacity = 1;
+        }
+        function hide() { cross.setAttribute("opacity", 0); dots.forEach(function (dt) { dt.setAttribute("opacity", 0); }); tip.style.opacity = 0; }
+        hit.addEventListener("pointermove", show);
+        hit.addEventListener("pointerleave", hide);
+      }
+
+      draw("win", {
+        max: 25, ticks: [0, 5, 10, 15, 20, 25], unit: "%",
+        markers: [{ step: 300000, label: "300k" }, { step: 600000, label: "600k" }],
+        series: [{ name: "Round win rate", color: "var(--mr-s1)", values: win, fmt: function (v) { return v.toFixed(1) + "%"; } }]
+      });
+      draw("hits", {
+        max: 10, ticks: [0, 2, 4, 6, 8, 10], unit: "",
+        markers: [{ step: 300000, label: "300k" }, { step: 600000, label: "600k" }],
+        series: [
+          { name: "Hits landed", color: "var(--mr-s1)", values: landed, fmt: function (v) { return v.toFixed(1); } },
+          { name: "Hits taken", color: "var(--mr-s2)", values: taken, fmt: function (v) { return v.toFixed(1); } }
+        ]
+      });
+    })();
+  </script>
+</div>

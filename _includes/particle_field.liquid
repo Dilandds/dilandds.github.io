@@ -1,0 +1,9 @@
+{% comment %}
+  On unless explicitly disabled with `enable_particle_field: false` in _config.yml.
+  Defaulting to on means a running `jekyll serve`, which does not reload the
+  config, still shows the field.
+{% endcomment %}
+{% unless site.enable_particle_field == false %}
+  <canvas id="particle-field" aria-hidden="true"></canvas>
+  <script defer src="{{ '/assets/js/particle-field.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
+{% endunless %}

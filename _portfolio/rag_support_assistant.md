@@ -4,7 +4,7 @@ title: RAG Support Assistant <br> <em>Grounded AI Customer Support</em>
 img: assets/img/portfolio/ragsupport/rag-support-card.png
 permalink: /rag-support-assistant/
 importance: 5
-category: Work Experience - AI Engineer
+category: Work Experience - Outsource
 description: "AI Engineer (Jun 2026) <br> RAG, pgvector, Vercel AI SDK, Next.js 16"
 _styles: >
   .post-header { display: none; }
@@ -14,14 +14,14 @@ _styles: >
 {% include apple/hero.liquid
     eyebrow="AI-powered customer support · RAG"
     title="RAG Support Assistant"
-    subtitle="A production-ready Retrieval-Augmented Generation platform that answers customer questions strictly from a company's own knowledge base — docs, FAQs, PDFs, and crawled web pages — with a clickable source citation on every claim and a hard refusal when the answer isn't in the knowledge base."
+    subtitle="A production-ready Retrieval-Augmented Generation platform that answers customer questions strictly from a company's own knowledge base (docs, FAQs, PDFs, and crawled web pages), with a clickable source citation on every claim and a hard refusal when the answer isn't in the knowledge base."
     meta="!AI Engineer,RAG,Customer Support,Anti-Hallucination"
     tech="Next.js 16,React 19,TypeScript,Vercel AI SDK v6,Postgres + pgvector,Drizzle ORM,Auth.js,Codex CLI,transformers.js,Zod"
 %}
 
 <div class="apple-overview">
   <p>
-    <span class="lead-emphasis">RAG Support Assistant</span> is a full-stack AI support platform built around one core rule: the assistant may only answer from retrieved knowledge-base content, and every statement it makes must cite the source chunks it drew from. If retrieval returns nothing relevant, the model never sees the question — it returns a fixed refusal message instead of guessing.
+    <span class="lead-emphasis">RAG Support Assistant</span> is a full-stack AI support platform built around one core rule: the assistant may only answer from retrieved knowledge-base content, and every statement it makes must cite the source chunks it drew from. If retrieval returns nothing relevant, the model never sees the question; it returns a fixed refusal message instead of guessing.
   </p>
   <p>
     The platform covers the complete operator workflow: upload PDFs, DOCX files, or plain text; crawl a help-center or docs site by URL; watch documents move from <strong>pending → processing → ready</strong> in real time; then hand the chatbot to end users who get streaming, citation-backed answers from that exact corpus.
@@ -40,7 +40,7 @@ _styles: >
     <article class="apple-card">
       <span class="apple-icon">RAG</span>
       <h3>Grounded Chat with Citations</h3>
-      <p>Implemented a full streaming chat pipeline using <strong>Vercel AI SDK v6</strong> <code>streamText</code>. Every assistant message carries inline <code>[n]</code> citation chips that link back to the source document, heading, page, and a 280-character excerpt — persisted as JSONB alongside the message.</p>
+      <p>Implemented a full streaming chat pipeline using <strong>Vercel AI SDK v6</strong> <code>streamText</code>. Every assistant message carries inline <code>[n]</code> citation chips that link back to the source document, heading, page, and a 280-character excerpt, persisted as JSONB alongside the message.</p>
     </article>
 
     <article class="apple-card">
@@ -149,14 +149,14 @@ _styles: >
     {% include apple/cs_card.liquid
         label="Grounding"
         challenge_title="A support assistant that hallucinates is worse than no assistant at all."
-        challenge_body="Prompting the model to 'only use the provided context' is fragile — sufficiently capable models can be instructed out of it, and a single hallucinated answer destroys user trust in the whole product."
+        challenge_body="Prompting the model to 'only use the provided context' is fragile: sufficiently capable models can be instructed out of it, and a single hallucinated answer destroys user trust in the whole product."
         solution_body="Moved the grounding check out of the prompt and into the retrieval step. If cosine similarity search returns no chunks above the threshold, the API route returns the fixed refusal immediately without ever building a prompt. The model only receives questions the knowledge base can answer."
     %}
     {% include apple/cs_card.liquid
         label="Multi-Turn Context"
         challenge_title="Follow-up questions reference context the vector index doesn't understand."
         challenge_body="A question like 'what about enterprise pricing?' has no semantic match in the knowledge base without knowing the prior turn asked about Acme Cloud plans. Embedding the raw follow-up produces a near-zero similarity score and triggers the refusal gate incorrectly."
-        solution_body="Added a query rewriting step before retrieval: the last six turns are summarised into a self-contained search query using the model at temperature 0. The rewriter runs separately, records its own usage event, and falls back to the raw question on failure — so a rewriter timeout never blocks the user."
+        solution_body="Added a query rewriting step before retrieval: the last six turns are summarised into a self-contained search query using the model at temperature 0. The rewriter runs separately, records its own usage event, and falls back to the raw question on failure, so a rewriter timeout never blocks the user."
     %}
     {% include apple/cs_card.liquid
         label="Background Ingestion"
@@ -168,7 +168,7 @@ _styles: >
         label="Provider Portability"
         challenge_title="Tying the application to a single AI provider makes local development expensive and fragile."
         challenge_body="Requiring a paid OpenAI key just to run locally, and hardcoding the model name throughout the codebase, means any provider change or API outage requires edits across multiple files."
-        solution_body="Built a single <code>provider.ts</code> module that reads <code>AI_PROVIDER</code> and exports the chat model, judge model, and embedding function for that provider. Adding Anthropic or local Codex support means adding one <code>case</code>. The Codex path uses local transformers.js embeddings so the full stack — chat, ingestion, eval — runs with no API key at all."
+        solution_body="Built a single <code>provider.ts</code> module that reads <code>AI_PROVIDER</code> and exports the chat model, judge model, and embedding function for that provider. Adding Anthropic or local Codex support means adding one <code>case</code>. The Codex path uses local transformers.js embeddings so the full stack (chat, ingestion, eval) runs with no API key at all."
     %}
     {% include apple/cs_card.liquid
         label="Cost Observability"
@@ -200,7 +200,7 @@ _styles: >
           loading="eager"
           category="screen captures"
       %}
-      <figcaption class="apple-shot-caption">RAG Support Assistant — Overview</figcaption>
+      <figcaption class="apple-shot-caption">RAG Support Assistant: Overview</figcaption>
     </figure>
 
     <figure class="apple-shot">
@@ -210,7 +210,7 @@ _styles: >
           loading="lazy"
           category="screen captures"
       %}
-      <figcaption class="apple-shot-caption">Landing page — value proposition and feature overview</figcaption>
+      <figcaption class="apple-shot-caption">Landing page: value proposition and feature overview</figcaption>
     </figure>
 
     <figure class="apple-shot">
@@ -230,7 +230,7 @@ _styles: >
           loading="lazy"
           category="screen captures"
       %}
-      <figcaption class="apple-shot-caption">Admin knowledge-base manager — 4 documents ready, 516 chunks indexed</figcaption>
+      <figcaption class="apple-shot-caption">Admin knowledge-base manager: 4 documents ready, 516 chunks indexed</figcaption>
     </figure>
 
     <figure class="apple-shot">
@@ -240,7 +240,7 @@ _styles: >
           loading="lazy"
           category="screen captures"
       %}
-      <figcaption class="apple-shot-caption">User usage dashboard — token counts and monthly cost breakdown</figcaption>
+      <figcaption class="apple-shot-caption">User usage dashboard: token counts and monthly cost breakdown</figcaption>
     </figure>
 
     <figure class="apple-shot">
@@ -250,7 +250,7 @@ _styles: >
           loading="lazy"
           category="screen captures"
       %}
-      <figcaption class="apple-shot-caption">Admin usage — total tokens, active users, per-client breakdown</figcaption>
+      <figcaption class="apple-shot-caption">Admin usage: total tokens, active users, per-client breakdown</figcaption>
     </figure>
 
     <figure class="apple-shot">
@@ -260,7 +260,7 @@ _styles: >
           loading="lazy"
           category="screen captures"
       %}
-      <figcaption class="apple-shot-caption">Login — email/password auth with a dev one-click bypass in development mode</figcaption>
+      <figcaption class="apple-shot-caption">Login: email/password auth with a dev one-click bypass in development mode</figcaption>
     </figure>
 
   </div>

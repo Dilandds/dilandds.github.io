@@ -3,7 +3,7 @@
     "@shopify/prettier-plugin-liquid": "1.4.0",
     "prettier": "3.1.1"
   },
-  "name": "lahiruwijesundara.github.io",
+  "name": "dilandds.github.io",
   "version": "1.0.0",
   "description": "<div align=\"center\">",
   "main": "purgecss.config.js",
@@ -19,13 +19,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LahiruWijesundara/lahiruwijesundara.github.io.git"
+    "url": "git+https://github.com/Dilandds/dilandds.github.io.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/LahiruWijesundara/lahiruwijesundara.github.io/issues"
+    "url": "https://github.com/Dilandds/dilandds.github.io/issues"
   },
-  "homepage": "https://github.com/LahiruWijesundara/lahiruwijesundara.github.io#readme"
+  "homepage": "https://github.com/Dilandds/dilandds.github.io#readme"
 }

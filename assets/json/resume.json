@@ -47,26 +47,26 @@
   ],
   "education": [
     {
-      "institution": "Department of Computer Science and Creative Technologies, University of the West of England, Bristol, UK",
-      "location": "Bristol, United Kingdom",
-      "url": "https://www.uwe.ac.uk/about/colleges-and-schools/arts-technology-and-environment/computing-creative-technologies",
-      "area": "Commercial Games Development",
-      "studyType": "Master",
-      "startDate": "2023-09-01",
-      "endDate": "2024-10-30",
-      "score": "Distinction",
-      "courses": ["Game Research & Development", "Creative Technology Dissertation","Commercial Games Development"]
+      "institution": "Faculty of Engineering, University of Peradeniya",
+      "location": "Kandy, Sri Lanka",
+      "url": "https://www.pdn.ac.lk/",
+      "area": "Computer Engineering",
+      "studyType": "B.Sc. in Engineering",
+      "startDate": "2018-11-01",
+      "endDate": "2023-12-22",
+      "score": "Second-class Honours (Upper Division), GPA 3.60/4.00",
+      "courses": []
     },
-        {
-      "institution": "Department of Statistics & Computer Science, Faculty of Science, University of Peradeniya, Sri Lanka",
-      "location": "Peradeniya, Sri Lanka",
-      "url": "https://sci.pdn.ac.lk/scs/",
-      "area": "Special Degree in Computer Science",
-      "studyType": "Bachelor",
-      "startDate": "2014-01-01",
-      "endDate": "2017-12-30",
-      "score": "Second Class Honours (Upper Division)",
-      "courses": ["Computer Science", "Mathematics","Statistics"]
+    {
+      "institution": "Ranabima Royal College",
+      "location": "Kandy, Sri Lanka",
+      "url": "",
+      "area": "Physical Science",
+      "studyType": "G.C.E. Advanced Level",
+      "startDate": "2015-01-01",
+      "endDate": "2017-12-31",
+      "score": "Mathematics (A), Physics (A), Chemistry (A) · Z-score 1.8472, District rank 62",
+      "courses": []
     }
   ],
   "awards": [
@@ -80,48 +80,127 @@
   ],
   "certificates": [
     {
-      "name": "Improving Deep Neural Networks: Hyperparameter tuning, regularisation, and optimisation",
-      "date": "2021-05-08",
-      "issuer": "Coursera",
-      "url": "https://www.coursera.org/account/accomplishments/certificate/D59C8D9BSG94",
-      "icon": "fa-solid fa-clipboard-check"
+      "name": "LLM Engineering: Master AI, Large Language Models and Agents",
+      "date": "2024-01-01",
+      "issuer": "Udemy",
+      "url": "",
+      "logo": "assets/img/logos/udemy.svg"
     },
     {
-      "name": "Neural Networks and Deep Learning",
-      "date": "2021-04-18",
-      "issuer": "Coursera",
-      "url": "https://www.coursera.org/account/accomplishments/certificate/KAT5QMD76NWY",
-      "icon": "fa-solid fa-clipboard-check"
+      "name": "TensorFlow and Keras For Neural Networks and Deep Learning",
+      "date": "2024-01-01",
+      "issuer": "Udemy",
+      "url": "",
+      "logo": "assets/img/logos/udemy.svg"
     },
     {
-      "name": "Oracle Certified Associate, Java SE 8 Programmer",
-      "date": "2018-01-13",
-      "issuer": "Oracle",
-      "url": "https://www.credly.com/badges/658126a4-363b-4001-b492-ad2595f48143",
-      "icon": "fa-solid fa-clipboard-check"
-    }  
-  ],
-  "publications": [
+      "name": "NLP - Natural Language Processing with Python",
+      "date": "2024-01-01",
+      "issuer": "Udemy",
+      "url": "",
+      "logo": "assets/img/logos/udemy.svg"
+    },
     {
-      "name": "A Depth-First Search-Based Approach To Improving The Molecular Pathway Search",
-      "publisher": "Proceedings of the Postgraduate Institute of Science Research Congress, Sri Lanka",
-      "releaseDate": "2018-11-09",
-      "url": "/assets/pdf/bsc_research/PGIS_Research Congress_Abstract_Wijesundara.pdf",
-      "summary": "A Depth First Search-based approach was developed to enhance Molecular Pathway Search (MPS) analysis using parallel computing. By introducing a termination parameter to balance computational power and accuracy, the proposed method significantly reduced execution time, successfully overcoming limitations of sequential algorithms in high-performance molecular pathway analyses."
+      "name": "Master Fourier Transform and Its Applications (MATLAB, Python)",
+      "date": "2025-01-01",
+      "issuer": "Udemy",
+      "url": "",
+      "logo": "assets/img/logos/udemy.svg"
+    },
+    {
+      "name": "Python for Computer Vision with OpenCV, YOLO and Deep Learning",
+      "date": "2024-01-01",
+      "issuer": "Udemy",
+      "url": "",
+      "logo": "assets/img/logos/udemy.svg"
+    },
+    {
+      "name": "Learn Unity Game Engine and C# By Creating A VR Space Shooter",
+      "date": "2024-01-01",
+      "issuer": "Udemy",
+      "url": "",
+      "logo": "assets/img/logos/udemy.svg"
+    },
+    {
+      "name": "Augmented Reality in Depth",
+      "date": "2024-01-01",
+      "issuer": "Udemy",
+      "url": "",
+      "logo": "assets/img/logos/udemy.svg"
+    },
+    {
+      "name": "Ultimate AWS Certified Solutions Architect Associate 2026",
+      "date": "2026-01-01",
+      "issuer": "Udemy",
+      "url": "",
+      "logo": "assets/img/logos/udemy.svg"
+    },
+    {
+      "name": "Data Structures & Algorithms in Java",
+      "date": "2022-01-01",
+      "issuer": "Udemy",
+      "url": "",
+      "logo": "assets/img/logos/udemy.svg"
+    },
+    {
+      "name": "Hands-on Kubernetes",
+      "date": "2024-01-01",
+      "issuer": "Udemy",
+      "url": "",
+      "logo": "assets/img/logos/udemy.svg"
+    },
+    {
+      "name": "Cloud Architecture: Advanced Concepts",
+      "date": "2022-01-01",
+      "issuer": "LinkedIn Learning",
+      "url": "",
+      "logo": "assets/img/logos/linkedinlearning.svg"
+    },
+    {
+      "name": "AWS Essential Training for Developers (2019)",
+      "date": "2022-01-01",
+      "issuer": "LinkedIn Learning",
+      "url": "",
+      "logo": "assets/img/logos/linkedinlearning.svg"
+    },
+    {
+      "name": "Meta Front-End Developer Specialization",
+      "date": "2023-01-01",
+      "issuer": "Coursera",
+      "url": "",
+      "logo": "assets/img/logos/coursera.svg"
     }
   ],
+  "publications": [],
   "skills": [
+    {
+      "name": "Cloud & Enterprise Backend",
+      "level": "Master",
+      "icon": "fa-solid fa-hashtag",
+      "keywords": [
+        "AWS",
+        "AWS Certified Solutions Architect",
+        "Spring Boot",
+        "Microservices",
+        "BFF (Backend-for-Frontend)",
+        "Kafka Streams",
+        "AWS Lambda",
+        "REST APIs",
+        "Kubernetes",
+        "Metadata-Driven Pipelines"
+      ]
+    },
     {
       "name": "AI Engineering & Agent Workflows",
       "level": "Master",
       "icon": "fa-solid fa-hashtag",
       "keywords": [
+        "Model Context Protocol (MCP)",
         "Agentic Workflows",
         "Multi-Agent Orchestration",
         "AI Automation",
         "Claude Code",
         "Claude Code Skills",
-        "Claude Cowork",
         "Codex",
         "Cursor",
         "OpenClaw"
@@ -139,8 +218,8 @@
         "Vercel AI SDK",
         "Claude Opus",
         "Gemini Flash",
-        "Dual-Model Fallback",
-        "LLM Summarisation",
+        "LangChain",
+        "LangGraph",
         "Structured Extraction"
       ]
     },
@@ -155,8 +234,8 @@
         "Tailwind CSS",
         "shadcn/ui",
         "NextAuth v5",
+        "FastAPI",
         "Server-Sent Events",
-        "API Routes",
         "Zod"
       ]
     },
@@ -166,15 +245,62 @@
       "icon": "fa-solid fa-hashtag",
       "keywords": [
         "PostgreSQL",
+        "MongoDB",
         "Neon",
         "Prisma 7",
+        "pgvector",
         "Vercel Blob",
         "PDF Analysis",
-        "Technical Indicators",
-        "News Sentiment",
         "Recharts",
         "p-queue",
         "node-cron"
+      ]
+    },
+    {
+      "name": "Computer Vision & Machine Learning",
+      "level": "Master",
+      "icon": "fa-solid fa-hashtag",
+      "keywords": [
+        "OpenCV",
+        "TensorFlow",
+        "PyTorch",
+        "scikit-learn",
+        "Convolutional Neural Networks",
+        "Grad-CAM",
+        "ArUco Markers",
+        "HSV Colour Tracking",
+        "Camera Calibration",
+        "NumPy"
+      ]
+    },
+    {
+      "name": "Game Development (Unity)",
+      "level": "Master",
+      "icon": "fa-solid fa-hashtag",
+      "keywords": [
+        "Unity",
+        "Unity WebGL",
+        "C#",
+        "MediaPipe",
+        "TensorFlow Lite",
+        "WebAssembly",
+        "Claude API Tooling"
+      ]
+    },
+    {
+      "name": "Embedded Systems & Hardware",
+      "level": "Master",
+      "icon": "fa-solid fa-hashtag",
+      "keywords": [
+        "Verilog",
+        "RTL Design",
+        "Hardware Verification",
+        "ZeBu Emulation",
+        "Spyglass",
+        "VCS",
+        "GDB",
+        "Raspberry Pi",
+        "C++"
       ]
     },
     {
@@ -182,15 +308,13 @@
       "level": "Master",
       "icon": "fa-solid fa-hashtag",
       "keywords": [
-        "Model Context Protocol",
         "Zapier MCP",
         "YouTube Data API",
         "Telegram Bot API",
         "Notion API",
         "RSS Feeds",
         "Google APIs",
-        "Workflow Automation",
-        "Scheduled Briefings"
+        "Workflow Automation"
       ]
     },
     {
@@ -199,40 +323,13 @@
       "icon": "fa-solid fa-hashtag",
       "keywords": [
         "Vercel",
-        "Vercel Workflow",
-        "Vercel Fluid Compute",
         "Hostinger VPS",
         "Node.js",
         "pnpm Workspaces",
         "Git",
         "Self-Hosted Services",
-        "Production Monitoring"
-      ]
-    },
-    {
-      "name": "Game Engines",
-      "level": "Master",
-      "icon": "fa-solid fa-hashtag",
-      "keywords": [
-        "Unreal Engine 4 & 5",
-        "Unity"
-      ]
-    },
-    {
-      "name": "Unreal Engine",
-      "level": "Master",
-      "icon": "fa-solid fa-hashtag",
-      "keywords": [
-        "Gameplay Ability System",
-        "Multiplayer Framework",
-        "Blueprint Visual Scripting",
-        "C++ Gameplay Programming",
-        "Animation Blueprint",
-        "Enhanced Input System",
-        "AI & State Tree",
-        "Nanite & Lumen",
-        "UMG / UI Widgets",
-        "Asset Manager & Data Assets"
+        "Production Monitoring",
+        "Grafana"
       ]
     }
   ],
@@ -250,71 +347,50 @@
   ],
   "interests": [
     {
-      "name": "Deep Learning",
+      "name": "Human-Computer Interaction",
       "icon": "fa-solid fa-tag",
-      "keywords": [
-      ]
+      "keywords": []
     },
     {
-      "name": "Agent Harness",
+      "name": "Affective Computing",
       "icon": "fa-solid fa-tag",
-      "keywords": [
-      ]
+      "keywords": []
     },
     {
-      "name": "AI Agent Development",
+      "name": "Applied AI & Agent Systems",
       "icon": "fa-solid fa-tag",
-      "keywords": [
-      ]
+      "keywords": []
     },
     {
-      "name": "AI Automation",
+      "name": "Computer Vision",
       "icon": "fa-solid fa-tag",
-      "keywords": [
-      ]
+      "keywords": []
     },
     {
-      "name": "Game AI & Reinforcement Learning",
+      "name": "Cloud Architecture",
       "icon": "fa-solid fa-tag",
-      "keywords": [
-      ]
+      "keywords": []
     },
     {
-      "name": "Human–Computer Interaction",
+      "name": "Embedded Systems & Hardware",
       "icon": "fa-solid fa-tag",
-      "keywords": [
-      ]
+      "keywords": []
     },
     {
-      "name": "VR/AR & Immersive Tech",
+      "name": "AR/VR & Immersive Tech",
       "icon": "fa-solid fa-tag",
-      "keywords": [
-      ]
+      "keywords": []
     },
     {
-      "name": "Game Design & Development",
+      "name": "Teaching & Mentoring",
       "icon": "fa-solid fa-tag",
-      "keywords": [
-      ]
+      "keywords": []
     },
     {
-      "name": "Player Behavior Analysis",
+      "name": "Powerlifting",
       "icon": "fa-solid fa-tag",
-      "keywords": [
-      ]
-    },
-    {
-      "name": "Game Analytics",
-      "icon": "fa-solid fa-tag",
-      "keywords": [
-      ]
-    },    
-    {
-      "name": "Game User Research",
-      "icon": "fa-solid fa-tag",
-      "keywords": [
-      ]
-    }   
+      "keywords": []
+    }
   ],
   "references": [
     {

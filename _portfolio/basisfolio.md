@@ -4,7 +4,7 @@ title: Basisfolio <br> <em>AI Market Intelligence Platform</em>
 img: assets/img/portfolio/basisfolio/basisfolio-card.png
 permalink: /basisfolio/
 importance: 1
-category: Work Experience - AI Engineer
+category: Work Experience - Outsource
 description: "AI Engineer (Nov 2025 - Present) <br> Next.js 16, React 19, Prisma 7, PostgreSQL, LangGraph, Codex CLI"
 _styles: >
   .post-header { display: none; }
@@ -207,7 +207,7 @@ _styles: >
     <button type="button"
             class="apple-share-btn"
             data-share-url="{{ '/assets/video/basisfolio-product-film.mp4' | absolute_url }}"
-            data-share-title="Basisfolio — AI Market Intelligence Platform demo"
+            data-share-title="Basisfolio: AI Market Intelligence Platform demo"
             aria-label="Share this video as a link">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="18" cy="5" r="3"></circle>
@@ -270,7 +270,7 @@ _styles: >
   <div class="apple-gallery">
     <figure class="apple-shot">
       {% include image_fancybox.liquid full="/assets/img/portfolio/basisfolio/basisfolio-card.png" thumb="assets/img/portfolio/basisfolio/basisfolio-card.png" loading="eager" category="screen captures" %}
-      <figcaption class="apple-shot-caption">Basisfolio — Overview</figcaption>
+      <figcaption class="apple-shot-caption">Basisfolio: Overview</figcaption>
     </figure>
 
     <figure class="apple-shot">

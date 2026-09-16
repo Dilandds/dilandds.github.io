@@ -2,7 +2,7 @@
 layout: post
 title: Hello, Blog
 date: 2026-05-19 00:00:00 +0530
-description: A placeholder post to kick off writing — game dev, AI, and engineering thoughts coming soon.
+description: A placeholder post to kick off writing about game dev, AI, and engineering thoughts coming soon.
 tags: game-dev ai
 categories: retrospectives
 featured: false

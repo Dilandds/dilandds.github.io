@@ -4,7 +4,7 @@ title: Channel Compass <br> <em>Multi-Agent YouTube Strategist</em>
 img: assets/img/portfolio/channelcompass/channel-compass-card.png
 permalink: /channel-compass/
 importance: 3
-category: Work Experience - AI Engineer
+category: Work Experience - Outsource
 description: "AI Engineer (Mar 2026) <br> Claude Code, Vercel AI Gateway, MCP, Next.js"
 _styles: >
   .post-header { display: none; }

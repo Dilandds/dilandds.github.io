@@ -4,7 +4,7 @@ title: Agency Copilot <br> <em>AI Copilot for Marketing Agencies</em>
 img: assets/img/portfolio/agencycopilot/agency-copilot-card.png
 permalink: /agency-copilot/
 importance: 4
-category: Work Experience - AI Engineer
+category: Work Experience - Outsource
 description: "AI Engineer (Jun 2026) <br> Codex CLI, Next.js 16, Supabase, Clerk"
 _styles: >
   .post-header { display: none; }

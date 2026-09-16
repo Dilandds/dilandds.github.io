@@ -177,7 +177,7 @@ Giscus lets readers comment via GitHub Discussions.
 
 ```yaml
 giscus:
-  repo: lahiruwijesundara/lahiruwijesundara.github.io
+  repo: Dilandds/dilandds.github.io
   repo_id: <your_repo_id>
   category: Comments
   category_id: <your_category_id>

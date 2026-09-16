@@ -173,7 +173,7 @@ pagination:
     {% endfor %}
   </div>
   {% else %}
-  <p class="blog-empty">No posts yet — check back soon.</p>
+  <p class="blog-empty">No posts yet, check back soon.</p>
   {% endif %}
 </div>
 

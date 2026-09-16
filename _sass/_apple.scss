@@ -963,6 +963,123 @@ figure.cover {
       font-weight: 600;
     }
   }
+
+  ul {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+
+    &:last-child { margin-bottom: 0; }
+
+    li {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--apple-text);
+      letter-spacing: -0.005em;
+      margin-bottom: 0.5rem;
+
+      &:last-child { margin-bottom: 0; }
+    }
+  }
+}
+
+.apple-table-wrap {
+  max-width: 880px;
+  margin: 0 auto 4rem;
+  overflow-x: auto;
+  border: 1px solid var(--apple-border);
+  border-radius: var(--apple-radius-lg);
+  box-shadow: var(--apple-shadow);
+}
+
+.apple-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--apple-surface);
+  font-size: 0.9375rem;
+
+  th, td {
+    padding: 0.85rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid var(--apple-border);
+    line-height: 1.5;
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--apple-text);
+    background: var(--apple-surface-alt);
+    white-space: nowrap;
+  }
+
+  td {
+    color: var(--apple-text-sub);
+
+    strong { color: var(--apple-text); font-weight: 600; }
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  td:first-child, th:first-child {
+    font-weight: 600;
+    color: var(--apple-text);
+    white-space: nowrap;
+  }
+}
+
+.apple-details {
+  max-width: 880px;
+  margin: -2.5rem auto 4rem;
+  border: 1px solid var(--apple-border);
+  border-radius: var(--apple-radius-lg);
+  background: var(--apple-surface-alt);
+  overflow: hidden;
+
+  > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--apple-text-sub);
+
+    &::-webkit-details-marker { display: none; }
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-right: 1.5px solid var(--apple-text-sub);
+      border-bottom: 1.5px solid var(--apple-text-sub);
+      transform: rotate(-45deg);
+      transition: transform 0.2s ease;
+    }
+
+    &:hover { color: var(--apple-accent); }
+  }
+
+  &[open] > summary::before {
+    transform: rotate(45deg);
+  }
+
+  > .apple-details-body {
+    padding: 0 1.5rem 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--apple-text-sub);
+
+    p { margin: 0; }
+    code {
+      background: var(--apple-surface);
+      border: 1px solid var(--apple-border);
+      border-radius: 4px;
+      padding: 0.1rem 0.35rem;
+      font-size: 0.85em;
+    }
+  }
 }
 
 // --- Section layout ---
@@ -1632,6 +1749,31 @@ figure.cover {
   border: 1px solid var(--apple-border);
 }
 
+.cv-entry--certificate {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.cv-entry-logo {
+  flex-shrink: 0;
+  width: 34px !important;
+  height: 34px;
+  border-radius: 8px;
+  margin-top: 0.1rem;
+  object-fit: contain;
+}
+
+.cv-entry-certificate-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cv-entry--certificate .cv-entry-header,
+.cv-entry--certificate .cv-entry-institution {
+  margin-bottom: 0;
+}
+
 .cv-entry-header {
   display: flex;
   align-items: flex-start;
@@ -1810,7 +1952,8 @@ html[data-theme="dark"] {
   margin-bottom: 0.75rem;
 }
 
-.home-tech-stack--gamedev {
+.home-tech-stack--gamedev,
+.home-tech-stack--cloud {
   overflow: hidden;
 }
 
@@ -1822,6 +1965,7 @@ html[data-theme="dark"] {
   margin-bottom: 0.45rem;
   &--ai    { color: #1a9e3f; }
   &--gamedev { color: #0071e3; }
+  &--cloud { color: #b8590a; }
 }
 
 .home-tech-stack--gamedev .apple-tag,
@@ -1830,3 +1974,33 @@ html[data-theme="dark"] {
   border-color: #b3cdf7;
   color: #0050a8;
 }
+
+.home-tech-stack--cloud .apple-tag,
+.apple-tag--cloud {
+  background: #fdf1e6;
+  border-color: #f5cf9f;
+  color: #b8590a;
+}
+
+// ── Ambient particle field ──────────────────────────────────────────────────
+// A fixed canvas behind all content. `isolation` makes body its own stacking
+// context, so the canvas's negative z-index lands above the body background but
+// beneath every element on the page, without touching any page's own z-index.
+
+body {
+  isolation: isolate;
+}
+
+#particle-field {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@media print {
+  #particle-field { display: none; }
+}
+
