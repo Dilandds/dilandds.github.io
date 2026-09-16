@@ -152,6 +152,11 @@ _styles: >
       <h3>How it was trained</h3>
       <p>One episode is one round. Two headless copies of the game ran at 20× speed against the rule-based AI. PPO used a 2 × 128 network, batch 1,024, buffer 10,240, learning rate 3e-4 decaying linearly, γ 0.99 and λ 0.95. <strong>1M steps took 19 minutes</strong> on an 8 GB M3 MacBook.</p>
     </article>
+    <article class="apple-card">
+      <span class="apple-icon">C</span>
+      <h3>How far each update can move</h3>
+      <p>PPO <strong>clips</strong> every update: an action&rsquo;s probability can change by at most 20% at a time (the ratio of new to old probability is held between 0.8 and 1.2, &epsilon; = 0.2). If attacking had a 30% chance and paid off, one update can raise it to about 36%, not 90%. ML-Agents applies the same limit to the value estimate, so one lucky round can&rsquo;t rewrite what the agent has learned.</p>
+    </article>
   </div>
 </section>
 
@@ -630,6 +635,11 @@ Rules  hits 29 of 108 swings   accuracy 0.269</pre>
       <span class="apple-icon">5</span>
       <h3>A small training budget</h3>
       <p>1M steps and 19 minutes is tiny by reinforcement learning standards, and the reward is sparse: only one round result per episode. More steps, reward shaping for defence, or curriculum training against a weakened rule AI would likely close the gap.</p>
+    </article>
+    <article class="apple-card">
+      <span class="apple-icon">6</span>
+      <h3>Learning slowed down on its own</h3>
+      <p>The learning rate was set to decay linearly, and ML-Agents quietly applies that same schedule to the clip and to the exploration bonus. Over the 1M steps the clip shrank from <strong>0.2 to 0.1</strong> (about 0.14 at the 600k model) and the exploration bonus from 0.005 to almost zero. Late in training, PPO could only make small changes and rarely tried anything new, so it stayed locked into its swing-often habit. This is a <em>likely</em> cause of the plateau after 600k, not a proven one: rerunning with <code>epsilon_schedule: constant</code> and <code>beta_schedule: constant</code> would test it.</p>
     </article>
   </div>
 </section>
