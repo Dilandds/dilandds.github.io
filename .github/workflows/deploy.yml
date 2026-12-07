@@ -7,6 +7,9 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  # deploy-pages looks the build artifact up through the Actions API, which an
+  # explicit permissions block otherwise denies it.
+  actions: read
 
 concurrency:
   group: "pages"
@@ -64,4 +67,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
         with:
-          timeout: 1200000
+          timeout: 600000
