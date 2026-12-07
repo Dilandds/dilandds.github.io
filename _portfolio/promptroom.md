@@ -79,7 +79,7 @@ _styles: >
   {% include apple/section_head.liquid
       eyebrow="Architecture"
       title="Words in, a room out"
-      lead="Unity can't understand a sentence like &ldquo;add a chair here&rdquo;. The LLM's only job is to translate it into a description Unity can read. Unity checks that description and does all of the building."
+      lead="Unity can't understand a sentence like &ldquo;make it more tense near the door&rdquo;. The LLM's only job is to translate it into a description Unity can read. Unity checks that description and does all of the building."
   %}
   <figure class="apple-shot">
     <svg viewBox="0 0 1060 520" role="img" aria-label="Diagram: the user types a request in the game; Unity packs the request together with the current room description and the list of assets it owns and sends it to the LLM; the LLM returns a rewritten room description; Unity checks the description, and if it is invalid nothing changes and the user is told why; if valid, Unity rebuilds the room using pictures and sounds from its own asset library, and the user sees the updated room." style="max-width:100%; height:auto; font-family: var(--apple-font, sans-serif);">
@@ -118,7 +118,8 @@ _styles: >
       <text x="945" y="197" text-anchor="middle" font-size="11" fill="var(--apple-text-sub, currentColor)">a room description</text>
       <text x="945" y="220" text-anchor="middle" font-size="11" fill="var(--apple-text-sub, currentColor)">never builds anything</text>
       <line x1="190" y1="118" x2="316" y2="118" stroke="currentColor" stroke-width="1.5" marker-end="url(#pr-arrow)"></line>
-      <text x="253" y="108" text-anchor="middle" font-size="11" fill="currentColor">&ldquo;add a chair&rdquo;</text>
+      <text x="253" y="94" text-anchor="middle" font-size="11" fill="currentColor">&ldquo;more tense</text>
+      <text x="253" y="108" text-anchor="middle" font-size="11" fill="currentColor">near the door&rdquo;</text>
       <line x1="530" y1="118" x2="856" y2="118" stroke="currentColor" stroke-width="1.5" marker-end="url(#pr-arrow)"></line>
       <text x="693" y="108" text-anchor="middle" font-size="11" fill="currentColor">plain text over the internet</text>
       <line x1="860" y1="250" x2="754" y2="250" stroke="currentColor" stroke-width="1.5" marker-end="url(#pr-arrow)"></line>
@@ -145,12 +146,12 @@ _styles: >
   <div class="pr-steps">
     <div class="pr-step">
       <div class="pr-step-head"><span class="pr-step-num">1</span><h3>The player types a request</h3><span class="pr-step-who">User &rarr; Unity</span></div>
-      <p>In edit mode the player moves a cursor over the room with the arrow keys and types what they want in plain English. Unity can't act on that sentence directly, but it knows exactly where the cursor is, so &ldquo;here&rdquo; has a real meaning.</p>
+      <p>In edit mode the player types what they want in plain English &mdash; a thing to add, or, as here, how the room should <em>feel</em>. Unity can't act on that sentence directly. It always sends the cursor position too, so a request that says &ldquo;here&rdquo; still has a real meaning.</p>
       <details class="apple-details">
         <summary>Show the data</summary>
         <div class="apple-details-body">
-<pre class="pr-data">request: <span class="pr-hl">"add a chair here"</span>
-cursor:  <span class="pr-hl">floor cell (5, 4)</span></pre>
+<pre class="pr-data">request: <span class="pr-hl">"make it more tense near the door"</span>
+cursor:  floor cell (5, 4)  <span class="pr-dim">(sent anyway, unused by this request)</span></pre>
         </div>
       </details>
     </div>
@@ -164,89 +165,98 @@ cursor:  <span class="pr-hl">floor cell (5, 4)</span></pre>
 <pre class="pr-data"><span class="pr-dim">Rules:</span>   reply with ONE JSON object in this format &hellip;
          never block the doorway, keep every cell reachable &hellip;
 <span class="pr-dim">Format:</span>  { gridSize, walls, props[], lighting, reactions[] &hellip; }
-<span class="pr-dim">Assets:</span>  bedSingle_NE, bookcaseOpen_NW, <span class="pr-hl">chair_NE</span>, chairDesk_NE,
+<span class="pr-dim">Assets:</span>  bedSingle_NE, bookcaseOpen_NW, chair_NE, chairDesk_NE,
          desk_NW, tableCross_NE &hellip; <span class="pr-dim">(560 furniture names)</span>
-<span class="pr-dim">Audio:</span>   normal (228s), tense (190s), laugh (1.4s), cry (12s) &hellip;</pre>
+<span class="pr-dim">Audio:</span>   normal (228s), <span class="pr-hl">tense</span> (190s), laugh (1.4s), cry (12s) &hellip;</pre>
 <div class="pr-data-label">Changing part (this request)</div>
 <pre class="pr-data"><span class="pr-dim">Current room:</span>
 { "gridSize": 8,
+  "walls": { "doorIndex": 6 },
   "props": [
     { "name": "Bed",   "sprite": "bedSingle_NE",  "gx": 0.5, "gy": 0.5 },
     { "name": "Table", "sprite": "tableCross_NE", "gx": 4.5, "gy": 4.5 }
   ],
-  "lighting": { "globalIntensity": 0.95, "globalColor": "#D9E0FF" } }
+  "lighting": { "globalIntensity": 0.95, "globalColor": "#D9E0FF" },
+  "reactions": [] }
 <span class="pr-dim">Cursor:</span>  the user's cursor is on floor cell (5, 4)
-<span class="pr-dim">Request:</span> add a chair here</pre>
+<span class="pr-dim">Request:</span> make it more tense near the door</pre>
         </div>
       </details>
     </div>
     <div class="pr-step">
       <div class="pr-step-head"><span class="pr-step-num">3</span><h3>The LLM rewrites the whole room</h3><span class="pr-step-who">LLM &rarr; Unity</span></div>
-      <p>This is the translation step. The LLM doesn't send a picture or an instruction like &ldquo;insert a chair&rdquo;; it sends the entire room description back with the change applied. It picks a real chair from the asset list, decides where it goes, and copies everything else through untouched.</p>
+      <p>This is the translation step. The LLM doesn't send a picture or an instruction like &ldquo;turn the lights down&rdquo;; it sends the entire room description back with the change applied. Here the change is a <em>rule</em>, not an object: it turns a feeling into numbers &mdash; how close counts as near, how dark, which track, how fast the heartbeat &mdash; and copies everything else through untouched.</p>
       <details class="apple-details">
         <summary>Show the data</summary>
         <div class="apple-details-body">
 <pre class="pr-data">{ "gridSize": 8,
+  "walls": { "doorIndex": 6 },
   "props": [
     { "name": "Bed",   "sprite": "bedSingle_NE",  "gx": 0.5, "gy": 0.5 },
-    { "name": "Table", "sprite": "tableCross_NE", "gx": 4.5, "gy": 4.5 },
-    <span class="pr-hl">{ "name": "Chair", "sprite": "chair_NE",      "gx": 5,   "gy": 4,</span>
-    <span class="pr-hl">  "solid": true, "flat": false }</span>              <span class="pr-dim">&larr; the only new line</span>
+    { "name": "Table", "sprite": "tableCross_NE", "gx": 4.5, "gy": 4.5 }
   ],
-  "lighting": { "globalIntensity": 0.95, "globalColor": "#D9E0FF" } }</pre>
+  "lighting": { "globalIntensity": 0.95, "globalColor": "#D9E0FF" },
+  "reactions": [                                   <span class="pr-dim">&larr; all that is new</span>
+    <span class="pr-hl">{ "name": "DoorTension", "targetProp": "Door",</span>
+    <span class="pr-hl">  "farDistance": 6, "nearDistance": 1.5,</span>
+    <span class="pr-hl">  "nearMood": { "globalIntensity": 0.25, "globalColor": "#5A6B99",</span>
+    <span class="pr-hl">                "ambienceClip": "tense", "audioPitch": 0.85,</span>
+    <span class="pr-hl">                "pulseRate": 2.4 } }</span>
+  ] }</pre>
         </div>
       </details>
     </div>
     <div class="pr-step">
       <div class="pr-step-head"><span class="pr-step-num">4</span><h3>Unity checks the answer before using it</h3><span class="pr-step-who">Unity</span></div>
-      <p>The LLM is never trusted blindly. Unity confirms every asset name is one it actually owns, everything fits inside the room, nothing overlaps, and the player can still walk to the door. If anything fails, the room is left exactly as it was and the player is told why &mdash; a bad answer can never half-build a broken room.</p>
+      <p>The LLM is never trusted blindly. Unity confirms every asset name is one it actually owns, every number is inside its allowed range, and a reaction points at something that really exists &mdash; a rule aimed at a missing target would sit silently dead, which is worse than being rejected. If anything fails, the room is left exactly as it was and the player is told why.</p>
       <details class="apple-details">
         <summary>Show the data</summary>
         <div class="apple-details-body">
 <div class="pr-data-label">Valid answer</div>
-<pre class="pr-data"><span class="pr-hl">&#10003;</span> "chair_NE" is in the asset library
-<span class="pr-hl">&#10003;</span> cell (5, 4) is inside the 8 &times; 8 room
-<span class="pr-hl">&#10003;</span> no other solid object on cell (5, 4)
+<pre class="pr-data"><span class="pr-hl">&#10003;</span> "Door" is a target the room understands, and this room has a doorway
+<span class="pr-hl">&#10003;</span> farDistance 6 is greater than nearDistance 1.5
+<span class="pr-hl">&#10003;</span> "tense" is a real clip in the audio folder
+<span class="pr-hl">&#10003;</span> intensity 0.25 is within 0&ndash;4, pulse 2.4 within 0&ndash;8, pitch 0.85 within 0.5&ndash;2
 <span class="pr-hl">&#10003;</span> every floor cell can still reach the door
 &rarr; approved, build it</pre>
 <div class="pr-data-label">Rejected answer (room stays unchanged)</div>
 <pre class="pr-data">Rejected (2); room unchanged:
-- props[2] 'Chair' sprite 'chair_Victorian' was not found in the asset library.
-- 1 floor cell(s) are cut off from the exit by furniture.</pre>
+- reactions[0] 'DoorTension' targets prop 'Doorframe', which is not in props.
+  Use "Door" to target the exit.
+- reactions[0] 'DoorTension'.nearMood.ambienceClip 'suspense' is not in the
+  audio folder.</pre>
         </div>
       </details>
     </div>
     <div class="pr-step">
       <div class="pr-step-head"><span class="pr-step-num">5</span><h3>Unity builds the room from its own assets</h3><span class="pr-step-who">Unity</span></div>
-      <p>Unity clears the old room and rebuilds it line by line from the new description. Every asset name is looked up in the library that ships with the game, so the chair that appears is Unity's own sprite &mdash; the LLM only chose which one. The description is also saved, so the exact same room can be rebuilt later.</p>
+      <p>Unity clears the old room and rebuilds it line by line from the new description. Every name is looked up in the library that ships with the game, so the track that plays is Unity's own file &mdash; the LLM only chose which one. The reaction is wired to the doorway cell and handed to the driver that runs each frame. The description is also saved, so the exact same room can be rebuilt later.</p>
       <details class="apple-details">
         <summary>Show the data</summary>
         <div class="apple-details-body">
-<pre class="pr-data"><span class="pr-dim">description says</span>        <span class="pr-dim">Unity looks it up</span>             <span class="pr-dim">and places it</span>
-"sprite": "chair_NE"  &rarr;  <span class="pr-hl">chair_NE.png</span> (asset library)  &rarr;  floor cell (5, 4)
-"sprite": "bedSingle_NE" &rarr; bedSingle_NE.png            &rarr;  floor cell (0.5, 0.5)
-"ambienceClip": "normal" &rarr; normal.mp3                  &rarr;  looping background
+<pre class="pr-data"><span class="pr-dim">description says</span>           <span class="pr-dim">Unity looks it up</span>          <span class="pr-dim">and uses it</span>
+"sprite": "bedSingle_NE"  &rarr;  bedSingle_NE.png        &rarr;  floor cell (0.5, 0.5)
+"ambienceClip": "normal"  &rarr;  normal.mp3              &rarr;  looping background
+<span class="pr-hl">"ambienceClip": "tense"</span>   &rarr;  <span class="pr-hl">tense.mp3</span>               &rarr;  held ready to fade in
+<span class="pr-hl">"targetProp": "Door"</span>      &rarr;  <span class="pr-hl">doorway on wall 6</span>       &rarr;  the cell to measure from
 <span class="pr-dim">saved to</span> Specs/DefaultRoom.json</pre>
         </div>
       </details>
     </div>
     <div class="pr-step">
-      <div class="pr-step-head"><span class="pr-step-num">6</span><h3>The player sees it &mdash; and the room can react</h3><span class="pr-step-who">Unity &rarr; User</span></div>
-      <p>The updated room appears straight away. Requests about how the room should <em>feel</em>, like &ldquo;more tense as the player nears the bed&rdquo;, come back as a rule rather than a one-off change. While the player walks around, Unity measures how close they are and smoothly dims the lights, swaps the music and brings in a heartbeat as they approach &mdash; nothing is rebuilt, only those values move.</p>
+      <div class="pr-step-head"><span class="pr-step-num">6</span><h3>The room reacts as the player moves</h3><span class="pr-step-who">Unity &rarr; User</span></div>
+      <p>Nothing visible changed on the screen, because a mood request isn't a one-off edit &mdash; it's a rule that lives on. Every frame, Unity measures how far the player is from the doorway, turns that into a strength between 0 and 1, and blends the lights, the music and a heartbeat toward the tense mood as they get closer. Nothing is rebuilt; only those values move, so it stays smooth however big the room is.</p>
       <details class="apple-details">
         <summary>Show the data</summary>
         <div class="apple-details-body">
-<div class="pr-data-label">Rule written by the LLM for &ldquo;more tense near the bed&rdquo;</div>
-<pre class="pr-data">"reactions": [{
-  "targetProp": <span class="pr-hl">"Bed"</span>,
-  "farDistance": 7, "nearDistance": 1.5,
-  "nearMood": { "globalIntensity": 0.22, "globalColor": "#5A6B99",
-                "ambienceClip": "tense", "pulseRate": 2.4 }
-}]</pre>
-<div class="pr-data-label">What Unity does with it, every frame</div>
-<pre class="pr-data">player 7 cells away  &rarr; strength 0.0 &rarr; normal lighting, "normal" music
-player 4 cells away  &rarr; strength 0.5 &rarr; dimmer, music crossfading
-player 1.5 cells away &rarr; strength <span class="pr-hl">1.0</span> &rarr; dark and blue, "tense" music, heartbeat</pre>
+<div class="pr-data-label">What Unity does with the rule, every frame</div>
+<pre class="pr-data"><span class="pr-dim">distance to the door &rarr; strength &rarr; what the player gets</span>
+6.0 cells or more  &rarr; strength 0.0 &rarr; normal lighting, "normal" music
+3.8 cells          &rarr; strength 0.5 &rarr; dimmer and cooler, music crossfading
+1.5 cells or less  &rarr; strength <span class="pr-hl">1.0</span> &rarr; dark blue, "tense" music, heartbeat 2.4/s</pre>
+<div class="pr-data-label">The same rule the other way round</div>
+<pre class="pr-data">walking away from the door runs the blend backwards, so the room
+relaxes as smoothly as it tightened &mdash; no rebuild either way.</pre>
         </div>
       </details>
     </div>
