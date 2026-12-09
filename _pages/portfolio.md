@@ -13,7 +13,7 @@ _styles: >
   .projects h2.category, .projects h3.category { color: var(--apple-text-sub); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid var(--apple-border); padding-top: 0.25rem; }
 nav: true
 nav_order: 3
-display_categories: [Projects, Research, Work Experience, Education, Certificates, Technical Skills, Interests]
+display_categories: [Projects, Research, Research Proposals, Work Experience, Education, Certificates, Technical Skills, Interests]
 horizontal: false
 toc:
   sidebar: left
