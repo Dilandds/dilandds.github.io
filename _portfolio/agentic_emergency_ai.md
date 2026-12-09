@@ -104,7 +104,7 @@ _styles: >
       <summary>Why this is the right problem to work on</summary>
       <div class="apple-details-body">
         <p>Three things have to be true at once for a problem to be worth a PhD: it matters, it is genuinely unsolved, and it can be studied safely. This one qualifies on all three.</p>
-        <p>It matters because the assets at risk are the ones the energy transition runs on. It is unsolved because the decision is not a prediction task with a known answer — it is a judgement under uncertainty with competing goals. And it can be studied safely because realistic simulation and training, rather than live incidents, is where the work can be developed and tested.</p>
+        <p>It matters because the assets at risk are the ones the energy transition runs on. It is unsolved because the decision is not a prediction task with a known answer. It is a judgement under uncertainty with competing goals. And it can be studied safely because realistic simulation and training, rather than live incidents, is where the work can be developed and tested.</p>
       </div>
     </details>
   </section>
@@ -130,7 +130,7 @@ _styles: >
         <p>Recycling and circular-economy facilities.</p>
       </div>
     </div>
-    <p class="rp-note">Damage to them is <strong>critical, slow and costly to recover from</strong> — and it delays the transition itself.</p>
+    <p class="rp-note">Damage to them is <strong>critical, slow and costly to recover from</strong>, and it delays the transition itself.</p>
     <p class="rp-note">These facilities are <strong>complex and hard for responders to understand</strong>.</p>
   </section>
 
@@ -210,7 +210,7 @@ _styles: >
       <summary>Working the example through</summary>
       <div class="apple-details-body">
         <p>Every other component on that site can be replaced in weeks. The transformer cannot. If it goes, the site stops exporting power regardless of how much of the array or the storage was saved.</p>
-        <p>So the instinctive move — defend the biggest fire, or the most expensive-looking equipment — can be the wrong one. The right move depends on what each asset is connected to and what its loss forecloses.</p>
+        <p>So the instinctive move, defending the biggest fire or the most expensive-looking equipment, can be the wrong one. The right move depends on what each asset is connected to and what its loss forecloses.</p>
         <p>That judgement is exactly what is hard to make under time pressure, with partial information, at three in the morning, on a site type the crew has never attended before.</p>
       </div>
     </details>
@@ -232,7 +232,7 @@ _styles: >
         <span class="rp-rung-n">2</span>
         <div>
           <h3>Stop escalation</h3>
-          <p>Act early on what could cause bigger damage — a battery bank that could ignite the rest, or a power failure that cascades.</p>
+          <p>Act early on what could cause bigger damage: a battery bank that could ignite the rest, or a power failure that cascades.</p>
         </div>
       </div>
       <div class="rp-rung">
@@ -263,7 +263,7 @@ _styles: >
         <p>They cannot give adaptive, real-time guidance under uncertainty.</p>
       </div>
     </div>
-    <p class="rp-note">The gap is widest <strong>across connected, multi-sector infrastructure</strong> — exactly where the cascades happen.</p>
+    <p class="rp-note">The gap is widest <strong>across connected, multi-sector infrastructure</strong>, exactly where the cascades happen.</p>
   </section>
 
   <section class="rp-slide">
@@ -280,7 +280,7 @@ _styles: >
         <p>The responder remains in charge and accountable. The system advises; it does not command.</p>
       </div>
     </div>
-    <p class="rp-note">Realistic training and simulation, developed with <strong>Fire Rescue Victoria</strong>, is the safe place to build and test this — real incidents cannot be used for experiments, and that is also where evidence of benefit would come from.</p>
+    <p class="rp-note">Realistic training and simulation, developed with <strong>Fire Rescue Victoria</strong>, is the safe place to build and test this. Real incidents cannot be used for experiments, and that is also where evidence of benefit would come from.</p>
     <p class="rp-close">Better decisions that protect lives, infrastructure and, ultimately, the economy.</p>
     <details class="apple-details">
       <summary>Why "agentic" and why "human-centric"</summary>
@@ -724,7 +724,7 @@ _styles: >
       </div>
       <div class="rp-tile">
         <h3>Practical</h3>
-        <p>Responders decide better with the AI than without it &mdash; decision quality, speed, workload and trust.</p>
+        <p>Responders decide better with the AI than without it: decision quality, speed, workload and trust.</p>
         <p class="rp-tag">With FRV trainees</p>
       </div>
     </div>
