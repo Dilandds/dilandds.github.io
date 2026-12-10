@@ -90,7 +90,6 @@ _styles: >
 {% include apple/section_head.liquid
     eyebrow="Part 1"
     title="The problem"
-    lead="Seven slides. Each one states the point; the reasoning sits behind the toggle underneath it."
 %}
 
 <div class="rp-deck">
